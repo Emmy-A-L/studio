@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardFooter } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useToast } from '@/hooks/use-toast';
-import { Heart, ImageUp, Loader2, Sparkles, BookOpen } from 'lucide-react';
+import { Heart, ImageUp, Loader2, Sparkles, BookOpen, ClipboardCopy } from 'lucide-react';
 import useLocalStorage from '@/hooks/use-local-storage';
 import type { FavoritePoem } from '@/types';
 
@@ -82,6 +82,15 @@ export default function Home() {
     });
   };
 
+  const handleCopyPoem = () => {
+    if (!poem) return;
+    navigator.clipboard.writeText(poem);
+    toast({
+      title: 'Poem Copied!',
+      description: 'The poem has been copied to your clipboard.',
+    });
+  };
+
   return (
     <div className="container mx-auto px-4 py-8 md:py-12">
       <div className="max-w-4xl mx-auto text-center">
@@ -138,7 +147,13 @@ export default function Home() {
           </CardContent>
         </Card>
 
-        <Card className="shadow-lg rounded-xl min-h-[400px]">
+        <Card className="shadow-lg rounded-xl min-h-[400px] relative">
+          {poem && !isLoading && (
+              <Button variant="ghost" size="icon" className="absolute top-4 right-4 text-muted-foreground hover:text-foreground z-10" onClick={handleCopyPoem}>
+                <ClipboardCopy className="h-5 w-5" />
+                <span className="sr-only">Copy poem</span>
+              </Button>
+            )}
           <CardContent className="p-6">
             {isLoading && (
               <div className="space-y-4 pt-4">
