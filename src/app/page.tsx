@@ -129,12 +129,12 @@ export default function Home() {
               accept="image/*"
             />
             <div className="flex gap-4">
-              <Button onClick={() => fileInputRef.current?.click()} size="lg">
+              <Button onClick={() => fileInputRef.current?.click()} size="sm">
                 <ImageUp className="mr-2 h-4 w-4" />
                 {photoDataUri ? 'Change Photo' : 'Upload Photo'}
               </Button>
               {photoDataUri && (
-                <Button onClick={handleGeneratePoem} disabled={isLoading} size="lg">
+                <Button onClick={handleGeneratePoem} disabled={isLoading} size="sm">
                   {isLoading ? (
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                   ) : (

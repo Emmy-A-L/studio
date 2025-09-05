@@ -11,7 +11,7 @@ export default function Header() {
         </Link>
         <Link href="/favorites" passHref>
           <Button variant="ghost">
-            <BookHeart className="mr-2 h-5 w-5 text-accent" />
+            <BookHeart className="mr-2 h-5 w-5 text-accent hover:text-white" />
             My Favorites
           </Button>
         </Link>
